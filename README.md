@@ -18,8 +18,11 @@ Kotlin · Jetpack Compose · Skeuomorphism · No Internet · No Permissions
 - 🔒 Экран блокировки: тонкие часы, «сдвиньте для разблокировки» с переливом, камера «потянуть вверх»
 - 🏠 Рабочий стол: процедурные обои (капли, рябь, классика), сетка 4×4 на двух страницах, 3D-док с отражением, Spotlight, режим дрожания (перестановка иконок), многозадачность (двойной клик по Home или свайп снизу)
 - 🔔 Шторка уведомлений на льняной текстуре: погода, «Нажмите для твита», уведомления и «Clear»
+- 🧩 **App Master** — создавайте приложения из блоков в стиле Scratch и сохраняйте их как файлы `.iapp` (установка на рабочий стол, экспорт и импорт)
+- 📷 Камера использует системную камеру, снимки сохраняются в «Фото» внутри симулятора
+- 🌐 Safari открывает реальные сайты: режимы «Обычный», «Стиль 2012» и «Wayback 2012»
 - 📦 20 встроенных приложений: Сообщения (бот), Календарь, Фото, Камера (ирис-затвор), Погода, Часы (мировые, будильник, секундомер, таймер), Карты, Видео (ретро-ТВ), Заметки, Напоминания, Акции, Game Center (Пятнашки), Киоск, App Store (игры и темы), Калькулятор, Компас, Диктофон, Настройки, Утилиты → Контакты, а также Телефон (DTMF), Почта, Safari (офлайн-страницы), Музыка (синтез через AudioTrack)
-- 🛡 Нет `INTERNET` и других разрешений в `AndroidManifest.xml`
+- 🛡 Единственное разрешение — `INTERNET`, и только для Safari. Камера работает через системное приложение, без разрешения `CAMERA`
 
 ### 📥 Как скачать APK
 1. Откройте вкладку **Releases** репозитория.
@@ -47,7 +50,10 @@ APK также лежит в **Actions → последний запуск → A
 - 🏠 Home screen with procedural wallpapers, 4×4 icon grid on 2 pages, reflective 3D dock, Spotlight, jiggle mode, multitasking tray
 - 🔔 Notification Center on linen texture with weather, tweet stub and "Clear"
 - 📦 20 built-in apps: Messages, Calendar, Photos, Camera, Weather, Clock, Maps, Video (retro TV), Notes, Reminders, Stocks, Game Center, Newsstand, App Store, Calculator, Compass, Voice Memos, Settings, Utilities/Contacts, plus Phone, Mail, Safari and Music
-- 🛡 No `INTERNET` permission and no other permissions in the manifest
+- 🧩 **App Master**: build apps from Scratch-like blocks and save them as `.iapp` files (install on the home screen, export, import)
+- 📷 Camera uses the system camera; photos are stored inside the simulator
+- 🌐 Safari opens real sites with "Normal", "2012 style" and "Wayback 2012" modes
+- 🛡 The only permission is `INTERNET`, used by Safari. The camera goes through the system camera app, no `CAMERA` permission
 
 ### 📥 Download the APK
 1. Open the **Releases** tab.
