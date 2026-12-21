@@ -15,6 +15,21 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Unpack i6simu.zip and locate project
+        run: |
+          ZIP=$(find . -maxdepth 3 -iname 'i6simu*.zip' -not -path './.git/*' | head -n1)
+          if [ -n "$ZIP" ]; then
+            echo "Unpacking $ZIP"
+            mkdir -p "$RUNNER_TEMP/proj"
+            unzip -o -q "$ZIP" -d "$RUNNER_TEMP/proj"
+            ROOT="$RUNNER_TEMP/proj"
+          else
+            ROOT="."
+          fi
+          F=$(find "$ROOT" -name settings.gradle.kts -not -path '*/.git/*' | head -n1)
+          if [ -z "$F" ]; then echo "settings.gradle.kts not found"; exit 1; fi
+          echo "PROJECT_DIR=$(cd "$(dirname "$F")" && pwd)" >> "$GITHUB_ENV"
+
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
@@ -37,13 +52,13 @@ jobs:
           echo "KS_ALIAS=i6simu" >> "$GITHUB_ENV"
 
       - name: Build debug and release APK
-        run: gradle assembleDebug assembleRelease --stacktrace
+        run: gradle -p "$PROJECT_DIR" assembleDebug assembleRelease --stacktrace
 
       - name: Collect APKs
         run: |
           mkdir -p out
-          cp app/build/outputs/apk/debug/app-debug.apk out/I6simu-debug.apk
-          cp app/build/outputs/apk/release/app-release.apk out/I6simu-release.apk
+          cp "$PROJECT_DIR/app/build/outputs/apk/debug/app-debug.apk" out/I6simu-debug.apk
+          cp "$PROJECT_DIR/app/build/outputs/apk/release/app-release.apk" out/I6simu-release.apk
 
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
