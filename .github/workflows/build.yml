@@ -1,0 +1,59 @@
+name: Build I6simu APK
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle 8.7
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Generate release keystore
+        run: |
+          keytool -genkeypair -v -keystore "$RUNNER_TEMP/i6simu.jks" \
+            -storepass i6simu123 -keypass i6simu123 -alias i6simu \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -dname "CN=I6simu, OU=Dev, O=I6simu, L=City, S=State, C=RU"
+          echo "KS_PATH=$RUNNER_TEMP/i6simu.jks" >> "$GITHUB_ENV"
+          echo "KS_PASS=i6simu123" >> "$GITHUB_ENV"
+          echo "KS_ALIAS=i6simu" >> "$GITHUB_ENV"
+
+      - name: Build debug and release APK
+        run: gradle assembleDebug assembleRelease --stacktrace
+
+      - name: Collect APKs
+        run: |
+          mkdir -p out
+          cp app/build/outputs/apk/debug/app-debug.apk out/I6simu-debug.apk
+          cp app/build/outputs/apk/release/app-release.apk out/I6simu-release.apk
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: I6simu-apk
+          path: out/*.apk
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          name: I6simu build ${{ github.run_number }}
+          files: out/*.apk
